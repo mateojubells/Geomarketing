@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════
+# Ojeador Local — Dependencias Python
+# Migración a Supabase + PostgreSQL 2024-03-05
+# ═══════════════════════════════════════════
+
+# ── Backend (FastAPI) ────────────────────
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-dotenv>=1.0.0
+
+# ── LLM / AI ────────────────────────────
+openai>=1.6.0
+langchain>=0.1.0
+langchain-openai>=0.0.5
+langchain-core>=0.1.0
+
+# ── Google Maps ──────────────────────────
+googlemaps>=4.10.0
+
+# ── Base de datos PostgreSQL + Supabase ──
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9
+geoalchemy2>=0.14.0
+
+# ── Frontend ─────────────────────────────
+streamlit>=1.29.0
+plotly>=5.18.0
+
+# ── HTTP / Data ──────────────────────────
+requests>=2.31.0
+httpx>=0.25.0
+
+# ── Utilidades ───────────────────────────
+python-multipart>=0.0.6

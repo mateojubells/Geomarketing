@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════════════════════════════
+# Ojeador Local — Docker Compose
+# Migración a Supabase + PostgreSQL Cloud (2024-03-05)
+# ═══════════════════════════════════════════════════════════════════
+# Levanta solo backend + frontend (BD en Supabase Cloud)
+#
+# Uso:
+#   docker compose up --build
+#   → Backend en http://localhost:8000
+#   → Frontend en http://localhost:8501
+#   → Docs API en http://localhost:8000/docs
+#
+# Requisitos:
+#   1. Supabase project activo
+#   2. .env con DATABASE_URL y SUPABASE_* configurados
+#   3. Tabla ine_secciones poblada en Supabase
+
+version: "3.9"
+
+services:
+
+  # ── Backend FastAPI + Supabase ──────────────
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: ojeador-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    # No se necesita depends_on ya que la BD está en cloud
+    volumes:
+      - ./backend:/app/backend
+    environment:
+      - LOG_LEVEL=INFO
+      - DEBUG=False
+    command: |
+      bash -c "
+        pip install -q -r requirements.txt &&
+        python -m backend.scripts.test_connection &&
+        uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+
+  # ── Frontend Streamlit ──────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: ojeador-frontend
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app/frontend
+    command: streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0
+
+  # ── Redis (cache opcional) ──────────────────
+  # Para usar: docker compose --profile with-redis up
+  redis:
+    image: redis:7-alpine
+    container_name: ojeador-redis
+    ports:
+      - "6379:6379"
+    profiles:
+      - with-redis

@@ -1,0 +1,6 @@
+{
+  "type": "FeatureCollection",
+  "name": "ine_renta_secciones_demo",
+  "_nota": "Archivo placeholder. Descarga el dataset real del INE: https://www.ine.es/experimental/atlas/experimental_atlas.htm",
+  "features": []
+}
